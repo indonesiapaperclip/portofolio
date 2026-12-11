@@ -1,4 +1,6 @@
 User-agent: *
+Allow: /
 Disallow: /admin/
 Disallow: /api/
-Sitemap: https://erwiyonoyusuf.com/sitemap.xml
+
+Sitemap: https://erwiyonoyusuf.site/sitemap.xml
