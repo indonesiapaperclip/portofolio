@@ -8,9 +8,11 @@
   <link rel="icon" href="../image/favicon3.png" type="image/png">
   <!-- Sveltia CMS self-hosted (file lokal, tanpa CDN):
        login via GitHub, edit data/projects.json, upload cover ke folder image/.
-       Bundle di-download sekali dari @sveltia/cms@0.118.1 (unpkg) lalu ditaruh di admin/sveltia-cms.js -->
-  <script src="sveltia-cms.js" type="module"></script>
+       Bundle di-download sekali dari @sveltia/cms@0.118.1 (unpkg) lalu ditaruh di admin/sveltia-cms.js.
+       PENTING: build .js ini IIFE klasik — JANGAN pakai type="module"
+       (docs resmi: atribut module bisa bikin UI tidak mount). Script di akhir body. -->
 </head>
 <body>
+  <script src="sveltia-cms.js"></script>
 </body>
 </html>
