@@ -124,3 +124,13 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
   (fix script admin terbukti tampil). Sisa: (1) bila popup Authorize sempat
   kedaluwarsa, klik ulang "Sign In with GitHub" di /admin/; (2) domain `.site`
   menunggu dibeli Yang Mulia, lalu pasang mengikuti langkah di atas.
+
+## Update domain (11 Desember 2026, oleh Jarwo)
+
+- Domain DIBELI Yang Mulia di MyDomaiNesia: **erwiyonoyusuf.site**
+  (Active, Auto Renew, Registration 2026-12-11, Next Due 2027-12-11).
+  Akun MyDomaiNesia: indonesiapaperclip@gmail.com.
+- Password yang disebut pengguna untuk MyDomaiNesia TIDAK dicatat di sini
+  (jangan simpan password di repo/chat; catat di password manager pribadi).
+- Pemasangan sedang berjalan: DNS di MyDomaiNesia → custom domain GitHub Pages
+  → ALLOWED_DOMAINS worker → site_url/display_url/logo_url di config.yml.

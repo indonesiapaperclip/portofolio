@@ -10,11 +10,11 @@ backend:
 media_folder: "image"
 public_folder: "/image"
 
-site_url: https://indonesiapaperclip.github.io/portofolio/
-display_url: https://indonesiapaperclip.github.io/portofolio/
+site_url: https://erwiyonoyusuf.site/
+display_url: https://erwiyonoyusuf.site/
 
 local_backend: true
-logo_url: https://indonesiapaperclip.github.io/portofolio/image/logo.png
+logo_url: https://erwiyonoyusuf.site/image/logo.png
 
 collections:
   - name: projects
