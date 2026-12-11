@@ -4,7 +4,7 @@
   "projects": [
     {
       "id": "compro UT",
-      "slug": "",
+      "slug": "company-profile-united-tractors",
       "title": "Company profile United Tractors",
       "category": "Company Profile",
       "client": "United Tractors",
@@ -130,7 +130,7 @@
     },
     {
       "id": "Compro LNE",
-      "slug": "",
+      "slug": "company-profile-lancarjaya-nusantara-enjiniring",
       "title": "Company profile Lancarjaya Nusantara Enjiniring",
       "category": "Company Profile",
       "client": "Lancarjaya Nusantara Enjiniring",
