@@ -2,10 +2,9 @@ backend:
   name: github
   repo: indonesiapaperclip/portofolio
   branch: main
-  # Login CMS pakai token akses (Sign In with Token). base_url OAuth
-  # (worker sveltia-cms-auth di Cloudflare) bisa ditambahkan nanti bila
-  # ingin login tombol GitHub biasa; tanpa base_url, auth_methods token
-  # tetap berjalan dan tidak perlu kartu kredit.
+  # Login tombol GitHub via Cloudflare Worker sveltia-cms-auth
+  # (base_url). auth_methods token dipertahankan sebagai cadangan.
+  base_url: https://sveltia-cms-auth.indonesiapaperclip.workers.dev
   auth_methods: [token]
 
 media_folder: "image"
