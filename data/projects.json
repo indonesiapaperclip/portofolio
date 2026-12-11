@@ -4,7 +4,7 @@
   "projects": [
     {
       "id": "compro UT",
-      "slug": "company-profile-united-tractors",
+      "slug": "",
       "title": "Company profile United Tractors",
       "category": "Company Profile",
       "client": "United Tractors",
@@ -12,7 +12,7 @@
       "description": "Pengerjaan company profile united tractors 2020 yang mengangkat bencana gempa di Lombok",
       "cover": "/image/IMG_5798.jpeg",
       "sourceType": "youtube",
-      "sourceUrl": "https://youtu.be/uBtUK3HmVyU?si=Z_05rmJZbYidTP_o",
+      "sourceUrl": "https://www.youtube.com/watch?v=uBtUK3HmVyU&t=49s",
       "featured": true,
       "order": 1,
       "status": "tampil"
@@ -130,7 +130,7 @@
     },
     {
       "id": "Compro LNE",
-      "slug": "company-profile-lancarjaya-nusantara-enjiniring",
+      "slug": "",
       "title": "Company profile Lancarjaya Nusantara Enjiniring",
       "category": "Company Profile",
       "client": "Lancarjaya Nusantara Enjiniring",
