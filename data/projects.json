@@ -142,6 +142,21 @@
       "featured": false,
       "order": null,
       "status": "tampil"
+    },
+    {
+      "id": "compro KAI",
+      "slug": "compro-KAI",
+      "title": "Company profile Karunia Armada Indonesia",
+      "category": "Company Profile",
+      "client": "Karunia Armada Indonesia",
+      "year": "2024",
+      "description": "Pembuatan Company profile PT KAI ingin mengangkat unsur tradisional dan bercerita dengan analogi",
+      "cover": "/image/IMG_5802.jpeg",
+      "sourceType": "youtube",
+      "sourceUrl": "https://www.youtube.com/watch?app=desktop&v=eD1LkBxO4SI",
+      "featured": false,
+      "order": null,
+      "status": "tampil"
     }
   ]
 }
