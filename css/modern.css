@@ -1,0 +1,1340 @@
+/* ============================================================
+   modern.css — lapisan modernisasi di atas style.css
+   Navbar kaca, filter chip, kartu karya, modal detail, micro-interaction.
+   Tidak mengubah style.css agar tampilan lama tetap utuh.
+   ============================================================ */
+
+:root {
+  --glass-bg: rgba(21, 21, 21, 0.62);
+  --glass-bg-light: rgba(244, 241, 236, 0.72);
+  --glass-bg-light-scrolled: rgba(244, 241, 236, 0.9);
+  --glass-border-light: rgba(29, 26, 21, 0.12);
+  --glass-border-light-strong: rgba(29, 26, 21, 0.2);
+  --glass-bg-scrolled: rgba(14, 14, 14, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-lift: var(--ey-shadow-lift, 0 18px 44px rgba(0, 0, 0, 0.55));
+}
+
+/* ── Navbar kaca transparan ───────────────────────────────── */
+.nav-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+  z-index: 1030;
+}
+
+.nav-glass.is-scrolled {
+  background: var(--glass-bg-scrolled);
+  border-bottom-color: var(--glass-border-strong);
+  box-shadow: var(--ey-scroll-shadow, 0 10px 34px rgba(0, 0, 0, 0.5));
+}
+
+/* Tanpa dukungan backdrop-filter: jatuh ke latar solid, tetap terbaca */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-glass {
+    background: var(--ey-glass-fallback, rgba(18, 18, 18, 0.97));
+  }
+}
+
+/* Tema terang: kaca tetap jelas di atas latar kertas */
+[data-ey-theme='light'] .nav-glass,
+[data-bs-theme='light'] .nav-glass {
+  background: var(--glass-bg-light);
+  border-bottom-color: var(--glass-border-light);
+}
+[data-ey-theme='light'] .nav-glass.is-scrolled,
+[data-bs-theme='light'] .nav-glass.is-scrolled {
+  background: var(--glass-bg-light-scrolled);
+  border-bottom-color: var(--glass-border-light-strong);
+}
+
+.nav-glass .nav-link {
+  position: relative;
+  transition: color 0.22s var(--ease-out);
+}
+
+.nav-glass .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.nav-glass .nav-link:hover::after,
+.nav-glass .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ── Filter kategori ─────────────────────────────────────── */
+.ey-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.ey-chip {
+  appearance: none;
+  border: 1px solid var(--ey-chip-border, rgba(255, 255, 255, 0.16));
+  background: var(--ey-chip-bg, rgba(255, 255, 255, 0.03));
+  color: var(--ey-chip-text, #d9d9d9);
+  font-family: var(--font-1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.22s var(--ease-out), background 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+}
+
+.ey-chip:hover {
+  color: var(--ey-text, #fff);
+  border-color: rgba(255, 147, 78, 0.55);
+  transform: translateY(-2px);
+}
+
+.ey-chip[aria-pressed="true"] {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--accent-ink, #14100c);
+}
+
+/* ── Kartu karya ─────────────────────────────────────────── */
+.ey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.ey-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ey-card-bg, rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--ey-border, rgba(255, 255, 255, 0.07));
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out),
+    border-color 0.32s var(--ease-out);
+}
+
+.ey-card:hover,
+.ey-card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 147, 78, 0.4);
+  box-shadow: var(--shadow-lift);
+}
+
+.ey-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ey-surface-2, #1b1b1b) center/cover no-repeat;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  display: block;
+}
+
+.ey-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out), filter 0.32s var(--ease-out);
+  filter: saturate(0.92) brightness(0.82);
+}
+
+.ey-card:hover .ey-card__media img {
+  transform: scale(1.05);
+  filter: saturate(1) brightness(0.95);
+}
+
+.ey-card__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.55) 100%);
+  opacity: 0.85;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.ey-card:hover .ey-card__play {
+  opacity: 1;
+}
+
+.ey-card__play i {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 147, 78, 0.85);
+  color: var(--accent-color);
+  font-size: 1.05rem;
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.28s var(--ease-out), background 0.28s var(--ease-out);
+}
+
+.ey-card:hover .ey-card__play i {
+  transform: scale(1.08);
+  background: rgba(255, 147, 78, 0.18);
+}
+
+.ey-card__body {
+  padding: 1.15rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.ey-card__cat {
+  font-family: var(--font-1);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.ey-card__title {
+  font-family: var(--font-2);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ey-text, #fff);
+}
+
+.ey-card__meta {
+  font-family: var(--font-1);
+  font-size: 0.82rem;
+  color: var(--gray-color);
+  margin: 0;
+}
+
+.ey-card__desc {
+  font-size: 0.92rem;
+  color: var(--ey-desc, #c9c9c9);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ey-card__more {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--accent-color);
+  font-family: var(--font-1);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: gap 0.24s var(--ease-out);
+}
+
+.ey-card__more:hover {
+  gap: 0.8rem;
+}
+
+/* ── Skeleton / status ───────────────────────────────────── */
+.ey-skeleton {
+  height: 320px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, var(--ey-skeleton-1, #1c1c1c) 30%, var(--ey-skeleton-2, #262626) 50%, var(--ey-skeleton-1, #1c1c1c) 70%);
+  background-size: 220% 100%;
+  animation: ey-shimmer 1.4s infinite linear;
+}
+
+@keyframes ey-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+.ey-empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--gray-color);
+  font-family: var(--font-1);
+}
+
+/* ── Modal detail ────────────────────────────────────────── */
+.ey-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3vh 1rem 4vh;
+  overflow-y: auto;
+  background: var(--ey-overlay, rgba(0, 0, 0, 0.78));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.ey-modal.is-open {
+  display: flex;
+  animation: ey-fade 0.22s var(--ease-out);
+}
+
+@keyframes ey-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ey-modal__panel {
+  position: relative;
+  width: min(1040px, 100%);
+  background: var(--ey-panel-bg, #161616);
+  border: 1px solid var(--ey-border-strong, rgba(255, 255, 255, 0.1));
+  border-radius: 16px;
+  overflow: hidden;
+  animation: ey-rise 0.3s var(--ease-out);
+}
+
+@keyframes ey-rise {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ey-modal__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--ey-text, #fff);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.ey-modal__close:hover {
+  background: var(--accent-color);
+  color: var(--accent-ink, #14100c);
+  transform: rotate(90deg);
+}
+
+.ey-modal__body {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ey-modal__body {
+    padding: 2rem 2.25rem 2.25rem;
+  }
+}
+
+.ey-modal__title {
+  font-family: var(--font-2);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  color: var(--ey-text, #fff);
+}
+
+.ey-modal__meta {
+  font-family: var(--font-1);
+  font-size: 0.85rem;
+  color: var(--gray-color);
+  margin-bottom: 1.25rem;
+}
+
+.ey-modal__desc {
+  color: var(--ey-modal-desc, #cfcfcf);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Player ──────────────────────────────────────────────── */
+.ey-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--ey-player-bg, #0d0d0d);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--ey-border, rgba(255, 255, 255, 0.08));
+}
+
+.ey-player iframe,
+.ey-player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.ey-player__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--ey-fallback-bg, #111) center/cover no-repeat;
+}
+
+.ey-player__fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.ey-player__fallback > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ey-player__fallback p {
+  margin: 0;
+  color: var(--ey-fallback-text, #e2e2e2);
+  font-family: var(--font-1);
+  font-size: 0.92rem;
+  max-width: 42ch;
+}
+
+.ey-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  background: transparent;
+  font-family: var(--font-1);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out);
+}
+
+.ey-btn:hover {
+  background: var(--accent-color);
+  color: var(--accent-ink, #14100c);
+}
+
+/* ── Toast ───────────────────────────────────────────────── */
+.ey-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translate(-50%, 1.5rem);
+  z-index: 1090;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  background: var(--ey-toast-bg, #1f1f1f);
+  border: 1px solid var(--ey-border-strong, rgba(255, 255, 255, 0.14));
+  color: var(--ey-toast-text, #fff);
+  font-family: var(--font-1);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.ey-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ey-toast--ok { border-color: rgba(76, 201, 137, 0.55); }
+.ey-toast--err { border-color: rgba(232, 92, 92, 0.6); }
+
+/* ── Form kontak: state ──────────────────────────────────── */
+.ey-form-status {
+  font-family: var(--font-1);
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  min-height: 1.4em;
+}
+
+.ey-form-status--ok { color: #4cc989; }
+.ey-form-status--err { color: #e85c5c; }
+
+/* ── FEATURED PROJECT (index.html) ──────────────────────── */
+/* Slide diisi js/featured.js dari data/projects.json */
+.ey-featured {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: var(--secondary-dark);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.ey-featured:hover,
+.ey-featured:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--glass-border-strong);
+  outline: none;
+  color: #fff;
+}
+
+.ey-featured img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.ey-featured:hover img {
+  transform: scale(1.05);
+}
+
+.ey-featured__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.ey-featured__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-size: 1.1rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s var(--ease-out), background 0.3s var(--ease-out);
+}
+
+.ey-featured:hover .ey-featured__play {
+  background: var(--accent-color);
+  color: var(--accent-ink, #151515);
+  transform: scale(1.08);
+}
+
+.ey-featured__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ey-featured__cat {
+  font-family: var(--font-1);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.ey-featured__title {
+  font-family: var(--font-2);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ey-featured__meta {
+  font-family: var(--font-1);
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* Tanpa Swiper (mis. skrip gagal dimuat): tampilkan sebagai grid */
+.ey-featured-fallback {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.ey-featured-fallback .swiper-slide {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* ── Hormati preferensi gerak minimal (tetapi jangan matikan
+   hover zoom/reveal yang diminta secara eksplisit) ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Tombol tema ─────────────────────────────────────────── */
+.ey-theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--ey-border-strong, rgba(255,255,255,.16));
+  background: var(--ey-chip-bg, rgba(255,255,255,.03));
+  color: var(--ey-text, #fff); display: grid; place-items: center;
+  cursor: pointer; transition: transform .22s var(--ease-out), background .22s var(--ease-out), color .22s var(--ease-out);
+}
+.ey-theme-toggle:hover { transform: translateY(-2px) rotate(12deg); color: var(--accent-color); }
+.ey-theme-toggle:focus-visible, .ey-btn:focus-visible, .ey-chip:focus-visible, .ey-card:focus-visible, .ey-featured:focus-visible {
+  outline: 2px solid var(--accent-color); outline-offset: 3px;
+}
+
+/* ── Animasi masuk saat scroll (IntersectionObserver) ────── */
+[data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); will-change: opacity, transform; }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal="left"] { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="zoom"] { transform: scale(.94); }
+/* Reduced-motion: reveal tetap terlihat/fade halus, tidak macet tersembunyi */
+
+/* ── macOS Dock: pembesaran berjenjang (pointer saja) ────── */
+@media (hover: hover) and (pointer: fine) {
+  .ey-dock .link-social, .ey-dock .ey-wa-btn {
+    transition: transform .18s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out);
+    will-change: transform;
+  }
+}
+
+/* ── Tombol WhatsApp eksplisit ───────────────────────────── */
+.ey-wa-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .65rem 1.4rem; border-radius: 999px;
+  background: #25d366; color: #0b2e1c !important;
+  border: 1px solid #1eb856; font-family: var(--font-1);
+  font-weight: 800; font-size: .82rem; letter-spacing: .04em;
+  text-decoration: none !important; box-shadow: 0 8px 22px rgba(37,211,102,.28);
+  transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out), background .22s var(--ease-out);
+}
+.ey-wa-btn i { font-size: 1.15rem; }
+.ey-wa-btn:hover { background: #1eb856; color: #062315 !important; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37,211,102,.35); }
+.ey-wa-btn:focus-visible { outline: 2px solid #25d366; outline-offset: 3px; }
+
+/* ── Bottom navigation (mobile <768px) ───────────────────── */
+.ey-bottom-nav { display: none; }
+@media (max-width: 767.98px) {
+  .ey-bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: 0 -10px 34px rgba(0,0,0,.35);
+  }
+  [data-ey-theme='light'] .ey-bottom-nav, [data-bs-theme='light'] .ey-bottom-nav {
+    background: var(--glass-bg-light); border-top-color: var(--glass-border-light);
+    box-shadow: 0 -10px 34px rgba(29,26,21,.12);
+  }
+  .ey-bottom-nav__item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 7px 2px; border: 0; background: none; cursor: pointer; text-decoration: none;
+    color: var(--ey-muted, #b9b3a9); font-family: var(--font-1); font-size: .68rem; font-weight: 700;
+    border-radius: 12px; transition: color .2s var(--ease-out), background .2s var(--ease-out);
+  }
+  .ey-bottom-nav__item i { font-size: 1.2rem; }
+  .ey-bottom-nav__item.is-active { color: var(--accent-color); background: var(--ey-chip-bg, rgba(255,255,255,.04)); }
+  .ey-bottom-nav__item:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .ey-toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ── Lightbox player (showreel dari homepage/kontak) ─────── */
+.ey-lightbox .ey-modal__panel { width: min(1180px, 100%); }
+.ey-lightbox.is-theater .ey-modal__panel { width: min(1500px, 98vw); }
+.ey-lightbox.is-theater .ey-modal__body { padding-top: .5rem; }
+.ey-player__bar {
+  display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+  margin-top: .9rem;
+}
+.ey-player__bar .ey-btn i { font-size: .95rem; }
+.ey-modal__actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.25rem; }
+
+/* Badge unggulan di kartu portofolio */
+.ey-card__badge {
+  position: absolute; top: .8rem; left: .8rem; z-index: 2;
+  padding: .3rem .7rem; border-radius: 999px;
+  background: var(--accent-color); color: var(--accent-ink, #14100c);
+  font-family: var(--font-1); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+/* Modal detail (portfolio) mode theater */
+.ey-modal.is-theater .ey-modal__panel { width: min(1500px, 98vw); }
+.ey-modal.is-theater .ey-modal__body { padding-top: .5rem; }
+
+/* ── Rombak lanjutan: radius konsisten ───────────────────── */
+:root {
+  --ey-radius: 16px;
+  --ey-radius-lg: 20px;
+  --ey-radius-sm: 12px;
+}
+.ey-card, .ey-skeleton, .ey-featured, .ey-player { border-radius: var(--ey-radius); }
+.ey-modal__panel { border-radius: var(--ey-radius-lg); }
+.form-control, .form input, .form textarea, .form select { border-radius: var(--ey-radius-sm); }
+.swiper .swiper-slide > div { border-radius: var(--ey-radius); }
+.ey-media-r { border-radius: var(--ey-radius); }
+.maps { border-radius: var(--ey-radius); }
+.button { border-radius: var(--ey-radius-sm); }
+.success_msg, .error_msg { border-radius: var(--ey-radius-sm) !important; }
+
+/* ── Rombak lanjutan: kontras Light Mode ─────────────────── */
+/* main/footer memakai class Bootstrap text-white (!important di utilitasnya) —
+   di tema terang teks harus gelap, kecuali area di atas foto (ey-hero-dark). */
+[data-ey-theme='light'] main.text-white,
+[data-bs-theme='light'] main.text-white,
+[data-ey-theme='light'] footer.text-white,
+[data-bs-theme='light'] footer.text-white {
+  color: var(--ey-text) !important;
+}
+.ey-hero-dark, .ey-hero-dark h1, .ey-hero-dark h2, .ey-hero-dark h3,
+.ey-hero-dark h4, .ey-hero-dark h5, .ey-hero-dark h6, .ey-hero-dark p {
+  color: #f2ede6 !important;
+}
+.ey-hero-dark .breadcrumb-item.active,
+.ey-hero-dark .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--accent-color) !important;
+}
+/* Overlay seksi kontak: di tema terang menjadi wash kertas terang agar
+   teks dua kolom (form + info) tetap terbaca. */
+[data-ey-theme='light'] .bg-overlay,
+[data-bs-theme='light'] .bg-overlay {
+  background-image: linear-gradient(90deg,
+    rgba(244, 241, 236, 0.94) 0%,
+    rgba(244, 241, 236, 0.88) 55%,
+    rgba(244, 241, 236, 0.8) 100%);
+}
+/* Hover tombol outline: jangan jadi putih di atas latar terang */
+[data-ey-theme='light'] .button:hover,
+[data-bs-theme='light'] .button:hover {
+  color: var(--accent-color);
+  background: rgba(179, 84, 30, 0.1);
+}
+
+/* ── Link Admin halus (navbar memakai .nav-link biasa) ───── */
+.ey-admin-footer {
+  color: var(--gray-color);
+  font-family: var(--font-1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ey-admin-footer:hover { color: var(--accent-color); }
+
+/* ── Showreel besar 16:9 (index) ─────────────────────────── */
+.ey-showreel { width: min(1100px, 100%); margin-inline: auto; }
+.video-container.ey-showreel-frame {
+  border-radius: var(--ey-radius-lg);
+  border: 1px solid var(--ey-border-strong, rgba(255, 255, 255, 0.16));
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  cursor: pointer;
+}
+.video-container { cursor: pointer; }
+
+/* ── Kartu layanan interaktif (index) ────────────────────── */
+.ey-service-card {
+  display: flex; flex-direction: column; gap: 0.8rem; height: 100%;
+  padding: 1.5rem;
+  background: var(--ey-card-bg);
+  border: 1px solid var(--ey-border);
+  border-radius: var(--ey-radius);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+.ey-service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(255, 147, 78, 0.4);
+}
+.ey-service-card__icon { font-size: 2.2rem; line-height: 1; }
+.ey-service-card h5 { font-family: var(--font-2); font-weight: 700; margin: 0; color: var(--ey-text); }
+.ey-service-card p { color: var(--ey-desc); font-size: 0.92rem; margin: 0; }
+.ey-service-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 0.4rem;
+  font-size: 0.9rem; color: var(--ey-desc);
+}
+.ey-service-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.ey-service-list i { color: var(--accent-color); font-size: 0.75rem; margin-top: 0.28rem; }
+.ey-service-card .ey-wa-btn { margin-top: auto; align-self: flex-start; }
+.ey-wa-btn--sm { padding: 0.5rem 1.05rem; font-size: 0.76rem; }
+
+/* ── Alur Produksi 4 tahap (portfolio) ───────────────────── */
+.ey-steps {
+  display: grid; gap: 1.25rem; margin-top: 2.5rem; text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.ey-step {
+  padding: 1.5rem;
+  background: var(--ey-card-bg);
+  border: 1px solid var(--ey-border);
+  border-radius: var(--ey-radius);
+}
+.ey-step__num {
+  font-family: var(--font-1); font-weight: 800; font-size: 0.82rem;
+  letter-spacing: 0.16em; color: var(--accent-color);
+}
+.ey-step h4 {
+  font-family: var(--font-2); font-size: 1.15rem; font-weight: 700;
+  margin: 0.6rem 0 0.5rem; color: var(--ey-text);
+}
+.ey-step p { color: var(--ey-desc); font-size: 0.92rem; margin: 0; line-height: 1.65; }
+@media (hover: hover) and (pointer: fine) {
+  .ey-step { transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out); }
+  .ey-step:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+  .ey-dock .link-social { transform-origin: center bottom; }
+}
+
+/* ── FAQ accordion (portfolio) ───────────────────────────── */
+.ey-faq { max-width: 860px; margin: 2.5rem auto 0; text-align: left; }
+.ey-faq .accordion-item {
+  background: var(--ey-card-bg);
+  border: 1px solid var(--ey-border);
+  border-radius: var(--ey-radius) !important;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+.ey-faq .accordion-button {
+  background: transparent; color: var(--ey-text);
+  font-family: var(--font-1); font-weight: 700;
+  box-shadow: none; padding: 1.1rem 1.3rem;
+}
+.ey-faq .accordion-button:not(.collapsed) {
+  background: rgba(255, 147, 78, 0.14); color: var(--ey-text);
+}
+[data-ey-theme='light'] .ey-faq .accordion-button:not(.collapsed),
+[data-bs-theme='light'] .ey-faq .accordion-button:not(.collapsed) {
+  background: rgba(179, 84, 30, 0.12);
+}
+.ey-faq .accordion-button:focus {
+  box-shadow: none; border-color: transparent;
+  outline: 2px solid var(--accent-color); outline-offset: -2px;
+}
+.ey-faq .accordion-button::after { filter: none; }
+.ey-faq .accordion-body { color: var(--ey-desc); padding: 0 1.3rem 1.2rem; line-height: 1.7; }
+
+/* ── Intro rata tengah (di bawah hero, sebelum SHOWREEL) ─── */
+.ey-intro { text-align: center; padding-block: 3.5rem; }
+.ey-intro__text {
+  max-width: 820px; margin-inline: auto;
+  font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.8;
+  color: var(--ey-desc);
+}
+
+/* ── Latar kontak: gradien token, tanpa gambar placeholder ── */
+.ey-contact-bg {
+  background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--dark-bg) 55%, var(--ey-surface-2) 100%);
+}
+.ey-contact-bg .r-container { position: relative; z-index: 2; }
+
+/* ── Blok info singkat kontak ────────────────────────────── */
+.ey-contact-list {
+  list-style: none; margin: 0.5rem 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  color: var(--ey-desc); font-size: 0.95rem; line-height: 1.6;
+}
+.ey-contact-list i { color: var(--accent-color); margin-right: 0.5rem; }
+
+/* ── Footer: ringkasan + copyright rapi ─────────────────── */
+.ey-footer-meta {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  align-items: center; text-align: center;
+}
+.ey-footer-summary {
+  margin: 0; max-width: 520px;
+  color: var(--gray-color); font-size: 0.9rem; line-height: 1.6;
+}
+
+/* ── Batas section: latar tekstur tidak menumpuk ke atas ─── */
+.ey-section-contained {
+  background-color: var(--secondary-dark);
+  border-block: 1px solid var(--ey-border);
+  position: relative;
+  overflow: hidden;
+}
+.ey-section-contained::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 147, 78, 0.06), transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Logo inisial EY (split-badge) ───────────────────────── */
+.ey-brand {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-family: var(--font-1); font-weight: 800;
+  font-size: 1.45rem; line-height: 1; letter-spacing: 0.01em;
+  color: var(--ey-text); text-decoration: none;
+  padding: 0.15rem 0.2rem; border-radius: 10px;
+}
+.ey-brand__y {
+  display: inline-grid; place-items: center;
+  background: var(--accent-color); color: var(--accent-ink, #14100c);
+  border-radius: 8px; padding: 0.12em 0.3em;
+  margin-left: 2px;
+}
+.ey-brand:hover { color: var(--ey-text); }
+.ey-brand:hover .ey-brand__y { filter: brightness(1.08); }
+[data-ey-theme='light'] .ey-brand, [data-bs-theme='light'] .ey-brand { color: #1d1a15; }
+.ey-brand:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+/* Footer: logo tetap terbaca di tema terang tanpa pill gelap */
+.ey-footer-meta .ey-brand { margin-bottom: 0.25rem; }
+[data-ey-theme='light'] .ey-footer-meta .ey-brand,
+[data-bs-theme='light'] .ey-footer-meta .ey-brand { color: #1d1a15; }
+
+/* ── Footer lengkap: ringkasan, tautan, sosmed, copyright ── */
+.ey-footer-links {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem;
+  justify-content: center; margin-top: 0.4rem;
+}
+.ey-footer-links a {
+  color: var(--gray-color); font-family: var(--font-1);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+}
+.ey-footer-links a:hover { color: var(--accent-color); }
+.ey-footer-copy { color: var(--gray-color); font-size: 0.85rem; letter-spacing: 0.04em; }
+
+/* ── Jarak vertikal lebih ringkas antar section ──────────── */
+.ey-steps { margin-top: 2rem; }
+.ey-faq { margin-top: 2rem; }
+.ey-filters { margin: 1.5rem 0 1.75rem; }
+
+/* ── Light Mode luxury: warm ivory / alabaster ──────────── */
+[data-ey-theme='light'], [data-bs-theme='light'] {
+  --dark-bg: #F6F4EF;
+  --secondary-dark: #EFEAE1;
+  --dark-2: #E6DFD2;
+  --accent-color: #C47A26;
+  --accent-ink: #FFFFFF;
+  --gray-color: #524E4A;
+  --ey-text: #141312;
+  --ey-muted: #524E4A;
+  --ey-surface: #FFFFFF;
+  --ey-surface-2: #EFEAE1;
+  --ey-border: rgba(20, 19, 18, 0.08);
+  --ey-border-strong: rgba(20, 19, 18, 0.14);
+  --ey-chip-border: rgba(20, 19, 18, 0.14);
+  --ey-chip-bg: #FFFFFF;
+  --ey-chip-text: #141312;
+  --ey-card-bg: #FFFFFF;
+  --ey-desc: #524E4A;
+  --ey-panel-bg: #FFFFFF;
+  --ey-skeleton-1: #EDE8DF;
+  --ey-skeleton-2: #F6F4EF;
+  --ey-toast-bg: #FFFFFF;
+  --ey-toast-text: #141312;
+  --ey-modal-desc: #524E4A;
+  --ey-nav-text: #141312;
+  --ey-dropdown-bg: #FFFFFF;
+  --glass-bg-light: rgba(255, 255, 255, 0.82);
+  --glass-bg-light-scrolled: rgba(255, 255, 255, 0.92);
+  --glass-border-light: rgba(20, 19, 18, 0.08);
+  --glass-border-light-strong: rgba(20, 19, 18, 0.14);
+  --ey-glass-fallback: rgba(255, 255, 255, 0.97);
+  --ey-scroll-shadow: 0 8px 28px rgba(20, 19, 18, 0.10);
+  --ey-shadow-lift: 0 16px 40px rgba(20, 19, 18, 0.12);
+  --ey-dropdown-shadow: 0 12px 32px rgba(20, 19, 18, 0.10);
+}
+[data-ey-theme='light'] .nav-glass, [data-bs-theme='light'] .nav-glass {
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(20, 19, 18, 0.08);
+}
+[data-ey-theme='light'] .ey-card, [data-bs-theme='light'] .ey-card,
+[data-ey-theme='light'] .ey-service-card, [data-bs-theme='light'] .ey-service-card,
+[data-ey-theme='light'] .ey-step, [data-bs-theme='light'] .ey-step {
+  box-shadow: 0 6px 22px rgba(20, 19, 18, 0.08);
+}
+[data-ey-theme='light'] .ey-card:hover, [data-bs-theme='light'] .ey-card:hover,
+[data-ey-theme='light'] .ey-service-card:hover, [data-bs-theme='light'] .ey-service-card:hover {
+  box-shadow: 0 16px 40px rgba(20, 19, 18, 0.14);
+}
+.ey-hero-dark { letter-spacing: 0.01em; }
+.ey-hero-dark .image-overlay, .ey-hero-dark ~ * .image-overlay { }
+[data-ey-theme='light'] .ey-hero-dark .image-overlay,
+[data-bs-theme='light'] .ey-hero-dark .image-overlay {
+  background-image: linear-gradient(180deg,
+    rgba(20, 18, 16, 0.62) 0%,
+    rgba(20, 18, 16, 0.50) 38%,
+    rgba(20, 18, 16, 0.36) 60%,
+    rgba(20, 18, 16, 0.30) 78%,
+    rgba(20, 18, 16, 0.22) 88%,
+    #F6F4EF 100%);
+}
+[data-ey-theme='light'] .ey-hero-dark .ey-hero-sub,
+[data-bs-theme='light'] .ey-hero-dark .ey-hero-sub {
+  text-shadow: 0 1px 10px rgba(20, 18, 16, 0.55);
+  background: rgba(20, 18, 16, 0.42);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+[data-ey-theme='light'] .ey-hero-dark .accent-color,
+[data-bs-theme='light'] .ey-hero-dark .accent-color { color: #E8A24A !important; }
+/* Mobile: angkat tumpukan hero agar subjudul tidak tertutup bottom nav */
+@media (max-width: 767px) {
+  .ey-hero-dark .ey-hero-sub { margin-bottom: 4.75rem; }
+}
+/* Logo tegas + intro rapat (nilai final tunggal) */
+.ey-brand { font-weight: 900; letter-spacing: 0.06em; font-size: 1.3rem; }
+.ey-brand__y { padding: 0.18em 0.55em; border-radius: 8px; letter-spacing: 0.06em; }
+.ey-featured-shell { position: relative; }
+.ey-featured-shell .swiper { perspective: 1200px; }
+.ey-featured-shell .swiper-wrapper { align-items: center; }
+.ey-featured-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 5; width: 46px; height: 46px; border-radius: 999px;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--ey-surface); color: var(--ey-text);
+  border: 1px solid var(--ey-border);
+  box-shadow: var(--ey-shadow-lift);
+  transition: transform .22s var(--ease-out), background .22s var(--ease-out), color .22s var(--ease-out);
+}
+.ey-featured-nav:hover { background: var(--accent-color); color: var(--accent-ink); transform: translateY(-50%) scale(1.08); }
+.ey-featured-nav:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.ey-featured-nav.swiper-button-disabled { opacity: .35; pointer-events: none; }
+.ey-featured-prev { left: 0.5rem; }
+.ey-featured-next { right: 0.5rem; }
+.ey-featured-pagination {
+  position: static !important; margin-top: 0.9rem;
+  display: flex; justify-content: center; gap: 0.45rem;
+}
+.ey-featured-pagination .swiper-pagination-bullet {
+  width: 10px; height: 10px; border-radius: 999px; margin: 0 !important;
+  background: var(--gray-color); opacity: .45;
+  transition: all .25s var(--ease-out);
+}
+.ey-featured-pagination .swiper-pagination-bullet-active {
+  background: var(--accent-color); opacity: 1; width: 28px;
+}
+.ey-hero-sub { margin-bottom: 0; }
+.ey-footer-copy { letter-spacing: 0.05em; }
+.ey-footer-links a { letter-spacing: 0.12em; transition: color .22s var(--ease-out); }
+
+/* Perbaikan pagination featured + intro rapat final */
+.ey-featured-pagination.swiper-pagination { position: static !important; transform: none !important; width: auto !important; }
+.ey-intro { margin-top: -5.75rem; padding-block: 0.5rem 2.25rem; }
+/* Lebar slide featured mengikuti slidesPerView Swiper (3 kartu di desktop,
+   intip di tablet/mobile) — Swiper yang mengatur lebar, CSS hanya jaga
+   tinggi kartu dan tidak lagi mematok lebar slide. */
+.ey-featured-shell .swiper-slide { width: auto; }
+.ey-featured-shell .ey-featured { min-height: 260px; }
+/* Mobile: dots featured di atas bottom nav */
+@media (max-width: 767px) {
+  .ey-featured-pagination { margin-bottom: 5rem; }
+}
+
+/* ── Padding section lebih rapat + hover zoom ───────────── */
+.section { padding: 3.25rem 2rem; }
+.ey-testimonial-swiper .swiper-slide > div {
+  height: 100%;
+  border-radius: var(--ey-radius);
+  border: 1px solid var(--ey-border);
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.ey-testimonial-swiper .swiper-slide > div:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ey-shadow-lift);
+}
+/* Zoom halus foto/thumbnail/kartu saat hover (container overflow hidden) */
+.ey-journey-media { overflow: hidden; border-radius: var(--ey-radius, 16px); }
+.ey-journey-media img { transition: transform 0.5s ease; }
+.ey-journey-media:hover img { transform: scale(1.05); }
+.ey-card img, .ey-featured img, .ey-showreel-frame img,
+.ey-media-r, .swiper-slide img {
+  transition: transform 0.5s ease;
+}
+.ey-card:hover img, .ey-featured:hover img,
+.ey-showreel-frame:hover img {
+  transform: scale(1.05);
+}
+.ey-card, .ey-service-card, .ey-featured { overflow: hidden; }
+.ey-service-card:hover, .ey-card:hover { transform: translateY(-3px); }
+.ey-service-card, .ey-card { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+
+/* Zoom hover final (menang atas aturan lama) */
+.ey-card:hover img, .ey-featured:hover img, .ey-showreel-frame:hover img { transform: scale(1.05) !important; }
+.ey-card img, .ey-featured img, .ey-showreel-frame img { transition: transform 0.5s ease !important; }
+
+/* ── Final interaction cascade guard ──────────────────────
+   Menang atas style.css dan blok hover/reveal lama (modern.css
+   selalu dimuat setelah style.css). Reveal yang sudah visible
+   tetap terlihat; hover zoom tetap scale(1.05). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out) !important;
+}
+[data-reveal="left"] { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="zoom"] { transform: scale(.94); }
+[data-reveal].is-visible,
+.ey-reveal-failsafe [data-reveal] {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out) !important;
+}
+[data-reveal="zoom"].is-visible,
+.ey-reveal-failsafe [data-reveal="zoom"] { transform: scale(1) !important; }
+[data-reveal="left"].is-visible,
+[data-reveal="right"].is-visible,
+.ey-reveal-failsafe [data-reveal="left"],
+.ey-reveal-failsafe [data-reveal="right"] { transform: translate(0, 0) !important; }
+
+.ey-card img, .ey-featured img, .ey-showreel-frame img,
+.ey-card .ey-card__media img, .ey-media-r {
+  transition: transform 0.5s ease !important;
+  will-change: transform;
+}
+.ey-card:hover img, .ey-card:hover .ey-card__media img,
+.ey-featured:hover img, .ey-showreel-frame:hover img {
+  transform: scale(1.05) !important;
+}
+.ey-service-card:hover, .ey-card:hover,
+.ey-testimonial-swiper .swiper-slide > div:hover {
+  transform: translateY(-3px) !important;
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Tetap izinkan fade reveal & hover zoom pendek yang diminta;
+     hanya redam animasi dekoratif pseudo-element. */
+  [data-reveal] { transition: opacity .35s ease, transform .35s ease !important; }
+  [data-reveal].is-visible,
+  .ey-reveal-failsafe [data-reveal] { opacity: 1 !important; transform: translateY(0) !important; }
+  [data-reveal="zoom"].is-visible,
+  .ey-reveal-failsafe [data-reveal="zoom"] { transform: scale(1) !important; }
+  .ey-card img, .ey-featured img, .ey-showreel-frame img,
+  .ey-card .ey-card__media img {
+    transition: transform .35s ease !important;
+  }
+  .ey-card:hover img, .ey-card:hover .ey-card__media img,
+  .ey-featured:hover img, .ey-showreel-frame:hover img {
+    transform: scale(1.05) !important;
+  }
+  .ey-service-card:hover, .ey-card:hover,
+  .ey-testimonial-swiper .swiper-slide > div:hover {
+    transform: translateY(-3px) !important;
+    transition: transform .35s ease, box-shadow .35s ease !important;
+  }
+}
+
+/* ── Loader: emblem E + [Y] kotak aksen ────────────────────
+   Besar: overlay layar penuh, memudar sendiri via .is-done / fallback JS.
+   Kecil: inline untuk tombol/status/konten dinamis, tanpa merusak baris. */
+.ey-loader-big {
+  position: fixed; inset: 0; z-index: 3000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+  background: #151515;
+  opacity: 1; visibility: visible;
+  transition: opacity .55s ease, visibility .55s;
+}
+[data-ey-theme='light'] .ey-loader-big,
+[data-bs-theme='light'] .ey-loader-big { background: #F6F4EF; }
+.ey-loader-big.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.ey-loader-big__mark {
+  position: relative; display: inline-flex; align-items: center; gap: 2px;
+  font-family: var(--font-1); font-weight: 900; font-size: 3.2rem; line-height: 1; letter-spacing: 0.06em;
+  color: #F2EDE6;
+  animation: ey-loader-breathe 1.6s ease-in-out infinite;
+}
+[data-ey-theme='light'] .ey-loader-big__mark,
+[data-bs-theme='light'] .ey-loader-big__mark { color: #141312; }
+.ey-loader-big__y {
+  display: inline-grid; place-items: center;
+  background: #FF934E; color: #14100C;
+  border-radius: 10px; padding: 0.18em 0.42em; margin-left: 2px;
+}
+[data-ey-theme='light'] .ey-loader-big__y,
+[data-bs-theme='light'] .ey-loader-big__y { background: #C47A26; color: #FFFFFF; }
+.ey-loader-big__ring {
+  position: absolute; inset: -22px; border-radius: 999px;
+  border: 2px solid rgba(255, 147, 78, 0.45);
+  animation: ey-loader-ring 1.6s ease-out infinite;
+  pointer-events: none;
+}
+[data-ey-theme='light'] .ey-loader-big__ring,
+[data-bs-theme='light'] .ey-loader-big__ring { border-color: rgba(196, 122, 38, 0.45); }
+.ey-loader-big__label {
+  font-family: var(--font-1); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray-color);
+}
+@keyframes ey-loader-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.88; }
+}
+@keyframes ey-loader-ring {
+  0% { transform: scale(0.82); opacity: 0.9; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.ey-loader-sm {
+  display: inline-flex; align-items: center; gap: 1px;
+  font-family: var(--font-1); font-weight: 900; font-size: 0.95rem; line-height: 1; letter-spacing: 0.04em;
+  color: var(--ey-text);
+  vertical-align: middle; white-space: nowrap;
+  animation: ey-loader-breathe 1.3s ease-in-out infinite;
+}
+.ey-loader-sm__y {
+  display: inline-grid; place-items: center;
+  background: var(--accent-color); color: var(--accent-ink, #14100C);
+  border-radius: 5px; padding: 0.1em 0.28em; margin-left: 1px;
+}
+.ey-loader-sm.is-hidden { display: none !important; }
+.ey-loader-sm--block { display: flex; justify-content: center; padding: 1.5rem 0; font-size: 1.6rem; }
+.ey-loader-sm--block .ey-loader-sm__y { border-radius: 8px; }
+
+/* Reduced-motion: tetap tampil diam, jangan berdenyut — bukan hilang */
+@media (prefers-reduced-motion: reduce) {
+  .ey-loader-big__mark, .ey-loader-sm { animation: none; }
+  .ey-loader-big__ring { display: none; }
+  .ey-loader-big { transition: opacity .2s ease, visibility .2s; }
+}
+
+/* ── Form kontak terpusat di contact.html ───────────────────
+   Kolom sejajar rapi di desktop, bertumpuk penuh di mobile;
+   tombol aksi tidak terpotong dan baris tombol sejajar. */
+.ey-contact-form { align-items: stretch; }
+.ey-contact-form .form-label { font-family: var(--font-1); font-weight: 700; }
+.ey-contact-form .btn[type="submit"], .ey-contact-form .ey-wa-btn, .ey-contact-form .ey-btn {
+  white-space: nowrap;
+}
+.ey-contact-form .row { width: 100%; margin-inline: 0; }
+.ey-contact-info { min-width: 0; }
+.ey-contact-info h3 { overflow-wrap: break-word; }
+@media (max-width: 991px) {
+  .ey-contact-form .row.row-cols-lg-2 { --bs-columns: 1; }
+}
+
+/* ── Strip alur produksi homepage (teks saja, tanpa media baru) ── */
+.ey-flow { padding-block: 2.25rem; }
+.ey-flow-steps {
+  display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center;
+  gap: 0.75rem; margin: 1.25rem 0 1.5rem; padding: 0; list-style: none;
+}
+.ey-flow-step {
+  flex: 1 1 180px; max-width: 260px; text-align: left;
+  padding: 1rem 1.1rem; border-radius: var(--ey-radius, 16px);
+  background: var(--ey-surface); border: 1px solid var(--ey-border);
+  box-shadow: var(--ey-shadow-lift); transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.ey-flow-step:hover { transform: translateY(-3px); }
+.ey-flow-step .ey-step-num { color: var(--accent-color); font-family: var(--font-1); font-weight: 800; font-size: .75rem; letter-spacing: .14em; }
+.ey-flow-step h4 { font-family: var(--font-2); font-size: 1.05rem; margin: .35rem 0 .4rem; }
+.ey-flow-step p { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--ey-desc); }
+.ey-flow-arrow { align-self: center; color: var(--accent-color); font-size: 1.1rem; }
+@media (max-width: 767px) {
+  .ey-flow-arrow { transform: rotate(90deg); }
+  .ey-flow-step { flex-basis: 100%; max-width: none; }
+}
+
+/* ── Detail kontak kolom kanan (teks & ikon saja, tanpa CTA) ── */
+.ey-contact-details { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.ey-contact-details li { display: flex; align-items: center; gap: .6rem; overflow-wrap: anywhere; }
+
+/* ── 5 kartu alur produksi homepage ── */
+.ey-flow-steps--5 { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+.ey-flow-steps--5 .ey-flow-step { max-width: none; flex: none; }
+@media (max-width: 1199px) { .ey-flow-steps--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) { .ey-flow-steps--5 { grid-template-columns: 1fr; } }
+
+/* ── Estimator brief portfolio ── */
+.ey-brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; text-align: left; }
+.ey-brief-picker, .ey-brief-result {
+  background: var(--ey-surface); border: 1px solid var(--ey-border);
+  border-radius: var(--ey-radius, 16px); padding: 1.25rem; box-shadow: var(--ey-shadow-lift);
+}
+.ey-brief-group { border: 0; margin: 0 0 1.1rem; padding: 0; }
+.ey-brief-group:last-child { margin-bottom: 0; }
+.ey-brief-group legend { font-family: var(--font-1); font-weight: 800; font-size: .95rem; margin-bottom: .6rem; padding: 0; }
+.ey-brief-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+.ey-brief-opt {
+  font-family: var(--font-1); font-weight: 700; font-size: .85rem; cursor: pointer;
+  padding: .5rem .85rem; border-radius: 999px; color: var(--ey-text);
+  background: transparent; border: 1px solid var(--ey-border-strong, var(--ey-border));
+  transition: background .22s var(--ease-out), color .22s var(--ease-out), border-color .22s var(--ease-out);
+}
+.ey-brief-opt:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.ey-brief-opt.is-active { background: var(--accent-color); border-color: var(--accent-color); color: var(--accent-ink); }
+.ey-brief-opt:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.ey-brief-eyebrow { color: var(--accent-color); font-family: var(--font-1); font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .35rem; }
+.ey-brief-result h3 { font-family: var(--font-2); margin: 0 0 .7rem; }
+.ey-brief-list { margin: 0 0 .9rem; padding-left: 1.2rem; }
+.ey-brief-list li { margin-bottom: .35rem; }
+.ey-brief-flow { color: var(--ey-desc); line-height: 1.65; }
+.ey-brief-timeline { font-weight: 700; color: var(--ey-text); }
+@media (max-width: 991px) { .ey-brief-grid { grid-template-columns: 1fr; } }
+
+/* ── Featured: selalu maksimal 3 kartu terlihat ──────────────
+   Slide ke-4+ selalu disembunyikan (visible panoramanya dibatasi
+   ke tengah + kiri/kanan); loop Swiper tidak terpengaruh. */
+.ey-featured-shell .swiper-slide { visibility: hidden; }
+.ey-featured-shell .swiper-slide.swiper-slide-visible,
+.ey-featured-shell .swiper-slide.swiper-slide-prev,
+.ey-featured-shell .swiper-slide.swiper-slide-next,
+.ey-featured-shell .swiper-slide.swiper-slide-active { visibility: visible; }
+/* Mobile: dots featured selalu di atas bottom nav (menang cascade atas aturan lama) */
+@media (max-width: 767px) {
+  .ey-featured-pagination { margin-bottom: 6.5rem; }
+}
+
+/* Mobile featured final: dots selalu di atas bottom nav */
+@media (max-width: 767px) {
+  .ey-featured-pagination { margin-bottom: calc(72px + 1.25rem) !important; }
+}

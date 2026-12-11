@@ -1,0 +1,392 @@
+/* ============================================================
+   admin.css — gaya panel admin (terpisah dari situs publik)
+   ============================================================ */
+
+.admin-body {
+  background: #101010;
+  min-height: 100vh;
+  color: #e8e8e8;
+  padding: 0 0 4rem;
+}
+
+/* ── Login ──────────────────────────────────────────────── */
+.admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.admin-login__card {
+  width: min(420px, 100%);
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.admin-login__title {
+  font-family: var(--font-2);
+  font-size: 1.75rem;
+  margin: 0;
+  color: #fff;
+}
+
+.admin-login__sub {
+  margin: 0 0 0.5rem;
+  color: #9a9a9a;
+  font-size: 0.9rem;
+}
+
+.admin-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #6f6f6f;
+  text-align: center;
+}
+
+.admin-hint code {
+  color: #b9b9b9;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* ── Field ──────────────────────────────────────────────── */
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: var(--font-1);
+  font-size: 0.82rem;
+  color: #b5b5b5;
+}
+
+.admin-field > span {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #8f8f8f;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width: 100%;
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f0f0f0;
+  font-family: var(--font-1);
+  font-size: 0.92rem;
+  padding: 0.62rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+  outline: none;
+  border-color: rgba(255, 147, 78, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 147, 78, 0.13);
+}
+
+.admin-field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-1);
+  font-size: 0.88rem;
+  color: #cfcfcf;
+}
+
+.admin-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #ff934e;
+}
+
+/* ── Tombol ─────────────────────────────────────────────── */
+.admin-btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+.admin-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #cfcfcf;
+}
+
+.admin-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-msg {
+  margin: 0;
+  font-family: var(--font-1);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  color: #9a9a9a;
+}
+
+.admin-msg.is-ok { color: #4cc989; }
+.admin-msg.is-err { color: #e85c5c; }
+
+/* ── Dashboard ──────────────────────────────────────────── */
+.admin-dash {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-topbar__title {
+  font-family: var(--font-2);
+  font-size: 1.9rem;
+  margin: 0;
+  color: #fff;
+}
+
+.admin-topbar__sub {
+  margin: 0.2rem 0 0;
+  color: #8f8f8f;
+  font-size: 0.85rem;
+}
+
+.admin-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.admin-tablewrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: #161616;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-1);
+  font-size: 0.86rem;
+  min-width: 900px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b8b8b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1b1b1b;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  vertical-align: middle;
+  color: #d8d8d8;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.admin-thumb {
+  width: 72px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-badge--tampil {
+  background: rgba(76, 201, 137, 0.14);
+  color: #4cc989;
+  border: 1px solid rgba(76, 201, 137, 0.35);
+}
+
+.admin-badge--draf {
+  background: rgba(255, 255, 255, 0.07);
+  color: #9a9a9a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.admin-mini {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #d0d0d0;
+  border-radius: 6px;
+  font-family: var(--font-1);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.32rem 0.55rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-mini:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-mini--danger {
+  border-color: rgba(232, 92, 92, 0.45);
+  color: #e85c5c;
+}
+
+.admin-mini--danger:hover {
+  background: rgba(232, 92, 92, 0.18);
+  color: #ffb3b3;
+}
+
+.admin-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #7d7d7d;
+}
+
+/* ── Form modal ─────────────────────────────────────────── */
+.admin-form-panel {
+  width: min(820px, 100%);
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 620px) {
+  .admin-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.admin-cover {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 620px) {
+  .admin-cover {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.admin-cover legend {
+  font-family: var(--font-1);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f8f8f;
+  padding: 0 0.4rem;
+}
+
+.admin-cover__preview img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d0d;
+}
+
+.admin-cover__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.admin-upload input[type="file"] {
+  padding: 0.5rem;
+  background: #0e0e0e;
+  cursor: pointer;
+}
+
+.admin-upload input[type="file"]::file-selector-button {
+  background: rgba(255, 147, 78, 0.16);
+  color: #ffb98a;
+  border: 1px solid rgba(255, 147, 78, 0.4);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.75rem;
+  font-family: var(--font-1);
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.admin-form__actions {
+  display: flex;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+/* Toggle featured/status per baris */
+.admin-toggle.is-on {
+  border-color: rgba(255,147,78,.6);
+  background: rgba(255,147,78,.14);
+  color: #ffb98a;
+}
+.admin-toggle:disabled { opacity: .55; cursor: wait; }

@@ -1,0 +1,127 @@
+backend:
+  name: github
+  repo: erwiyono/portofolio
+  branch: main
+  # base_url: URL worker OAuth https://sveltia-cms-auth.<subdomain>.workers.dev
+  # diisi setelah deploy sveltia-cms-auth di Cloudflare (lihat README.md § Deploy)
+
+media_folder: "image"
+public_folder: "/image"
+
+site_url: https://erwiyono.github.io/portofolio/
+display_url: https://erwiyono.github.io/portofolio/
+
+local_backend: true
+logo_url: https://erwiyono.github.io/portofolio/image/logo.png
+
+collections:
+  - name: projects
+    label: "Proyek Portofolio"
+    label_singular: "Proyek"
+    description: "Sumber data tunggal situs. Website membaca file ini langsung."
+    editor:
+      preview: false
+    files:
+      - name: projects_file
+        label: "Daftar Proyek"
+        file: "data/projects.json"
+        fields:
+          - name: version
+            label: "Versi data"
+            widget: "number"
+            required: false
+            default: 1
+            value_type: "int"
+          - name: updatedAt
+            label: "Terakhir diperbarui (otomatis oleh server lokal; CMS mengabaikannya)"
+            widget: "hidden"
+            required: false
+          - name: projects
+            label: "Proyek"
+            label_singular: "Proyek"
+            widget: "list"
+            summary: "{{title}} — {{category}} ({{status}})"
+            fields:
+              - name: id
+                label: "ID proyek (otomatis bila kosong, jangan diubah setelah ada)"
+                widget: "string"
+                required: false
+                hint: "Bisa dikosongkan saat menambah proyek baru; CMS akan mengisinya."
+              - name: slug
+                label: "Slug URL (?project=...; otomatis bila kosong)"
+                widget: "string"
+                required: false
+                hint: "Dikosongkan = dibuat dari judul. Jangan diubah setelah proyek terbit agar link lama tidak putus."
+              - name: title
+                label: "Judul *"
+                widget: "string"
+              - name: category
+                label: "Kategori"
+                widget: "select"
+                options:
+                  - "Company Profile"
+                  - "Product"
+                  - "Event"
+                  - "Music Video"
+                  - "Podcast"
+                  - "Vlog"
+                  - "Konten Digital"
+                default: "Product"
+              - name: client
+                label: "Klien"
+                widget: "string"
+                required: false
+              - name: year
+                label: "Tahun"
+                widget: "string"
+                required: false
+              - name: description
+                label: "Deskripsi"
+                widget: "text"
+                required: false
+              - name: cover
+                label: "Cover / thumbnail (unggah foto atau tempel URL)"
+                widget: "image"
+                required: false
+                hint: "Unggah JPG/PNG/WEBP/AVIF/GIF dari HP/laptop, atau tempel URL gambar eksternal. Ditampilkan di landing page (bila unggulan) dan di card portofolio."
+              - name: sourceType
+                label: "Jenis sumber video"
+                widget: "select"
+                options:
+                  - label: "YouTube"
+                    value: "youtube"
+                  - label: "Vimeo"
+                    value: "vimeo"
+                  - label: "Instagram (reel / post)"
+                    value: "instagram"
+                  - label: "File video (MP4)"
+                    value: "file"
+                default: "youtube"
+              - name: sourceUrl
+                label: "Link sumber video *"
+                widget: "string"
+                hint: "Contoh: https://www.youtube.com/watch?v=... , https://vimeo.com/..., https://www.instagram.com/reel/..., atau image/video.mp4"
+              - name: featured
+                label: "Tampilkan sebagai proyek unggulan (landing page)"
+                widget: "boolean"
+                required: false
+                default: false
+              - name: order
+                label: "Urutan tampil (angka kecil = paling atas)"
+                widget: "number"
+                required: false
+                value_type: "int"
+                hint: "Atur lewat tombol naik/turun di daftar; angka ini diperbarui otomatis mengikuti posisi daftar."
+              - name: status
+                label: "Status tampil"
+                widget: "select"
+                options:
+                  - label: "Tampil di situs"
+                    value: "tampil"
+                  - label: "Draf (disembunyikan dari situs)"
+                    value: "draf"
+                default: "tampil"
+              - name: legacyPage
+                label: "Halaman lama (abaikan; untuk redirect project_detail_*.html)"
+                widget: "hidden"
+                required: false
