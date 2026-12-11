@@ -97,6 +97,21 @@
       "order": 6,
       "status": "tampil",
       "legacyPage": "project_detail_6.html"
+    },
+    {
+      "id": "PESTAPORA SYR",
+      "slug": "",
+      "title": "Syahrini at PESTAPORA 2026",
+      "category": "Event",
+      "client": "Syahrini",
+      "year": "2026",
+      "description": "sebuah aftermovie dari comback nya syahrini di pestapora 2026",
+      "cover": "https://cdn.medcom.id/dynamic/content/2026/09/27/1844821/zcMKfILhmY.jpg?w=700",
+      "sourceType": "instagram",
+      "sourceUrl": "https://www.instagram.com/share/ImmBdbI1K",
+      "featured": false,
+      "order": 7,
+      "status": "tampil"
     }
   ]
 }
