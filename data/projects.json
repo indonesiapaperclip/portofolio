@@ -127,6 +127,21 @@
       "featured": false,
       "order": 7,
       "status": "tampil"
+    },
+    {
+      "id": "Compro LNE",
+      "slug": "",
+      "title": "Company profile Lancarjaya Nusantara Enjiniring",
+      "category": "Company Profile",
+      "client": "Lancarjaya Nusantara Enjiniring",
+      "year": "2022",
+      "description": "",
+      "cover": "/image/IMG_5799.jpeg",
+      "sourceType": "youtube",
+      "sourceUrl": "https://youtu.be/POcUNDjXyVQ?si=Erw5wbftGWHJs4sr",
+      "featured": false,
+      "order": null,
+      "status": "tampil"
     }
   ]
 }
