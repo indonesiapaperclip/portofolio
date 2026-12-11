@@ -1338,3 +1338,28 @@
 @media (max-width: 767px) {
   .ey-featured-pagination { margin-bottom: calc(72px + 1.25rem) !important; }
 }
+
+/* Sapaan hero diperkecil di layar kecil agar tidak turun baris.
+   Kalimat "Halo, saya Erwiyono Yusuf!" tetap dibungkus nowrap di desktop;
+   di HP hurufnya lebih kecil supaya muat satu baris tanpa overflow. */
+.ey-hero-dark h5.font-4 {
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .ey-hero-dark h5.font-4 {
+    font-size: clamp(1.05rem, 4.6vw, 1.5rem) !important;
+    letter-spacing: .02em;
+  }
+}
+
+/* Headline hero (PROFESSIONAL VIDEOGRAPHER) di HP: kata terpanjang harus
+   muat di dalam kotak konten (viewport − padding section 2em×2), kalau
+   tidak flex ter-center akan memotong kedua ujungnya keluar layar.
+   12 huruf × ~0.72em ≈ 8.7em; font dihitung dari vw agar selalu muat. */
+@media (max-width: 767px) {
+  .ey-hero-dark h1.font-3 {
+    font-size: clamp(1.9rem, 10.2vw, 3rem) !important;
+    max-width: 100%;
+  }
+  .ey-hero-dark .d-flex { width: 100%; }
+}
