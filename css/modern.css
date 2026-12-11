@@ -1364,3 +1364,15 @@
   }
   .ey-hero-dark .d-flex { width: 100%; }
 }
+
+/* Hierarki heading SEO: judul section kini <h2> (sebelumnya <h3>).
+   Ukuran visual ditahan persis seperti h3 lama (48px desktop / 24px <=993px)
+   agar tampilan tidak berubah sama sekali. */
+h2.font-2.lh-1.fw-bold { font-size: 48px; }
+@media only screen and (max-width: 993px) {
+  h2.font-2.lh-1.fw-bold { font-size: 24px; }
+}
+h2.font-2.mb-3 { font-size: 48px; }
+@media only screen and (max-width: 993px) {
+  h2.font-2.mb-3 { font-size: 24px; }
+}
