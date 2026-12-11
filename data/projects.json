@@ -28,7 +28,7 @@
       "cover": "image/thumbbomag.jpg",
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=w9jjrss_lcs",
-      "featured": true,
+      "featured": false,
       "order": null,
       "status": "tampil",
       "legacyPage": "project_detail.html"
@@ -76,7 +76,7 @@
       "cover": "image/thumbmayesa.jpg",
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=_x0zsVlC6XQ",
-      "featured": false,
+      "featured": true,
       "order": 4,
       "status": "tampil",
       "legacyPage": "project_detail_4.html"
