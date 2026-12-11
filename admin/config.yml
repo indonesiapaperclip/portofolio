@@ -14,7 +14,7 @@ site_url: https://erwiyonoyusuf.site/
 display_url: https://erwiyonoyusuf.site/
 
 local_backend: true
-logo_url: https://erwiyonoyusuf.site/image/logo.png
+logo_url: https://erwiyonoyusuf.site/image/thumbnail2.png
 
 collections:
   - name: projects

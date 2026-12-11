@@ -1,6 +1,6 @@
 # CATATAN SETTINGAN — Portofolio Erwiyono Yusuf (Statis + Sveltia CMS)
 
-Terakhir diperbarui: 11 Desember 2026. File ini sumber kebenaran settingan.
+Terakhir diperbarui: 12 Desember 2026. File ini sumber kebenaran settingan.
 Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
 
 ## Arsitektur (ringkas)
@@ -34,6 +34,9 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
   credential helper = `manager` (permanen, tidak ada dialog lagi)
 - Commit penting: `c5b92c9` awal statis → `b1557fd` repo indonesiapaperclip →
   `7d5a84b` mode token → `ec07ab5` base_url worker → `d956574` fix script admin
+  → `4c4b449` favicon EY + hero HP (§Update 12 Des) → `a7195b4` SEO on-site →
+  `a4883d9` SEO slug PESTAPORA + sitemap (12 Des 2026)
+- Proyek saat ini: **7** (`data/projects.json`), 3 featured tampil di landing.
 
 ## GitHub App (OAuth CMS)
 
@@ -136,11 +139,13 @@ Domain: **erwiyonoyusuf.site** di MyDomaiNesia (DNS Manager, ns1/ns2.domainesia.
 - Baca file ini dulu. Minta Jarwo merangkum percakapan terakhir menjadi catatan
   singkat di sini, lalu **hapus percakapan lama** (mulai sesi baru) agar hemat
   token. Jangan ulangi riset yang sudah tercatat di file ini.
-- Status terakhir (11 Des 2026): situs + Pages + Worker + GitHub App + login
+- Status terakhir (12 Des 2026): situs + Pages + Worker + GitHub App + login
   OAuth + domain custom `erwiyonoyusuf.site` (DNS A ×4 + CNAME www, HTTPS,
-  Enforce HTTPS tercentang) SEMUA SELESAI dan terverifikasi live. Commit kunci
-  domain: `67d8a76`. Sisa opsional: (1) bila popup Authorize sempat kedaluwarsa,
-  klik ulang "Sign In with GitHub" di `https://erwiyonoyusuf.site/admin/`;
+  Enforce HTTPS tercentang) SELESAI. SEO on-site + Google Search Console
+  (verifikasi TXT DNS, submit `sitemap.xml` status Success 10 URL terdeteksi,
+  request indexing beranda antre prioritas) SELESAI 12 Des 2026 (§Update 12 Des).
+  Sisa opsional: (1) bila popup Authorize sempat kedaluwarsa, klik ulang
+  "Sign In with GitHub" di `https://erwiyonoyusuf.site/admin/`;
   (2) perpanjang domain sebelum 11 Des 2027 di MyDomaiNesia.
 
 ## Update domain (11 Desember 2026, oleh Jarwo)
@@ -154,4 +159,39 @@ Domain: **erwiyonoyusuf.site** di MyDomaiNesia (DNS Manager, ns1/ns2.domainesia.
   `indonesiapaperclip.github.io` (TTL 14400); Settings → Pages: DNS check
   sukses, Enforce HTTPS tercentang; `admin/config.yml` memakai
   `erwiyonoyusuf.site` (commit `67d8a76`); Worker `ALLOWED_DOMAINS` memuat
-  apex + www + github.io dan terverifikasi 302 ke github.com.
+  apex + www + github.io dan  terverifikasi 302 ke github.com.
+
+## Update SEO + Search Console + favicon/hero (12 Desember 2026, oleh Jarwo)
+
+- Favicon: hapus referensi PNG lama `image/favicon3.png` (kotak oranye kamera)
+  dari `index.html`, `portfolio.html`, `contact.html` — tersisa hanya inline
+  SVG "EY"; ikon `admin/index.html` diganti data-URI SVG EY yang sama. File PNG
+  tetap ada di repo, tidak lagi dirujuk (commit `4c4b449`).
+- Hero HP (`css/modern.css`): sapaan `h5.font-4` `white-space: nowrap` +
+  `clamp(1.05rem, 4.6vw, 1.5rem)` di ≤767px; headline `h1.font-3`
+  `clamp(1.9rem, 10.2vw, 3rem)` + `.d-flex{width:100%}` — kata "PROFESSIONAL"
+  kini muat di viewport HP (terukur CDP: 390px → 39.78px, 360px → 36.72px,
+  320px → 32.64px, x=32 selalu). Desktop TIDAK berubah (tetap 100px).
+- SEO on-site (commit `a7195b4`, `a4883d9`): akar masalah situs tak terindeks
+  adalah `robots.txt`/`sitemap.xml`/meta `og:` masih menunjuk domain lama
+  mati `erwiyonoyusuf.com`. Kini title/meta description/canonical/OG/Twitter
+  lengkap domain `.site` (frasa "Videographer Jakarta"), JSON-LD `@graph`
+  (`ProfessionalService` @id `/#business` + `Person` + `WebSite`),
+  `robots.txt` benar, `sitemap.xml` 10 URL `.site` lastmod 2026-12-12
+  (beranda 1.00, portfolio 0.90, contact + 7 proyek 0.80).
+- Google Search Console: properti **Domain** `erwiyonoyusuf.site` dibuat dan
+  **TERVERIFIKASI** via record TXT di DNS MyDomaiNesia (Name `@`, TTL 14400;
+  token persis divalidasi dari teks mesin modal GSC, dibuktikan publik via
+  DoH `dns.google/resolve?name=erwiyonoyusuf.site&type=TXT`).
+- Sitemap disubmit 12 Des 2026 dengan alamat LENGKAP
+  `https://erwiyonoyusuf.site/sitemap.xml` (format nama-file saja /
+  `/sitemap.xml` ditolak "Invalid sitemap address" — sesuai Help: URL persis,
+  redirect tidak diikuti). Hasil: status **Success**, Last read 12 Dec 2026,
+  **10 halaman terdeteksi**. Request indexing beranda: "Indexing requested —
+  URL was added to a priority crawl queue" (bukan janji instan).
+- Logo panel CMS: `admin/config.yml` `logo_url` masih menunjuk
+  `image/logo.png` yang ternyata logo **CINESTAR** (temuan investigasi
+  favicon) — BELUM diperbaiki; ganti ke aset EY bila tersedia, atau hapus
+  baris `logo_url` agar default. Jangan commit logo CINESTAR sebagai brand.
+- Catatan push: bila push ditolak non-fast-forward, itu commit CMS dari
+  panel admin — selesaikan dengan `git pull --rebase`, JANGAN force-push.
