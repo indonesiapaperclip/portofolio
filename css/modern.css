@@ -1093,7 +1093,8 @@
   box-shadow: var(--ey-shadow-lift);
 }
 /* Zoom halus foto/thumbnail/kartu saat hover (container overflow hidden) */
-.ey-journey-media { overflow: hidden; border-radius: var(--ey-radius, 16px); }
+.ey-journey-media { overflow: hidden; border-radius: var(--ey-radius, 16px); margin-top: 2.5rem; }
+@media (min-width: 992px) { .ey-journey-media { margin-top: 0; } }
 .ey-journey-media img { transition: transform 0.5s ease; }
 .ey-journey-media:hover img { transform: scale(1.05); }
 .ey-card img, .ey-featured img, .ey-showreel-frame img,
