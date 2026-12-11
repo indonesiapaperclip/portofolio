@@ -60,7 +60,7 @@
       "cover": "image/Thumbminex.jpg",
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=oU9goREg-Wk",
-      "featured": true,
+      "featured": false,
       "order": 3,
       "status": "tampil",
       "legacyPage": "project_detail_3.html"
