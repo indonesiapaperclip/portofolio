@@ -10,8 +10,8 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
   GitHub → Pages deploy ±1–2 menit.
 - Login CMS: tombol **Sign In with GitHub** (OAuth via Cloudflare Worker),
   cadangan **Sign In with GitHub Using PAT**.
-- Domain custom: **BELUM dipasang.** Domain `.site` dibeli Yang Mulia sendiri.
-  Setelah dibeli → kabari Jarwo nama domainnya → Jarwo pasang (langkah di bawah).
+- Domain custom: **erwiyonoyusuf.site** (dibeli di MyDomaiNesia, DNS terpasang,
+  DNS check GitHub sukses, HTTPS berjalan; Enforce HTTPS dicentang 11 Des 2026).
 
 ## Akun (semua milik Yang Mulia)
 
@@ -26,8 +26,10 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
 ## GitHub
 
 - Repo: https://github.com/indonesiapaperclip/portofolio (Public, branch `main`)
-- Pages live: https://indonesiapaperclip.github.io/portofolio/ (branch `main`, root)
-- Custom domain: masih kosong → Settings → Pages → Custom domain (diisi nanti)
+- Pages live: https://erwiyonoyusuf.site/ (branch `main`, root;
+  cadangan https://indonesiapaperclip.github.io/portofolio/)
+- Custom domain: `erwiyonoyusuf.site` terisi di Settings → Pages; DNS check
+  sukses; checkbox Enforce HTTPS tercentang (11 Des 2026).
 - Git lokal user: `Erwiyono Yusuf <erwiyono.yusuf@gmail.com>`;
   credential helper = `manager` (permanen, tidak ada dialog lagi)
 - Commit penting: `c5b92c9` awal statis → `b1557fd` repo indonesiapaperclip →
@@ -51,7 +53,9 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
 - URL: https://sveltia-cms-auth.indonesiapaperclip.workers.dev
 - Clone lokal: `C:\Users\Erwiyono Yusuf\AppData\Local\Temp\sveltia-cms-auth`
 - Env: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (secret) +
-  `ALLOWED_DOMAINS = "indonesiapaperclip.github.io"` (var biasa di wrangler.toml)
+  `ALLOWED_DOMAINS = "indonesiapaperclip.github.io,erwiyonoyusuf.site,www.erwiyonoyusuf.site"`
+  (var biasa di wrangler.toml; terverifikasi GET `/auth?...&site_id=...`
+  membalas 302 ke github.com untuk ketiganya, 11 Des 2026).
 - Deploy ulang: `cd` ke folder clone, pakai Node portabel v22.19.0 di
   `%LOCALAPPDATA%\Temp\node22\node-v22.19.0-win-x64` (tambah ke PATH sementara),
   lalu `npx wrangler deploy`. Node sistem v21 **tidak cukup** (wrangler butuh ≥22.19).
@@ -72,7 +76,7 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
 
 ## Cara pakai (dari HP / laptop)
 
-1. Buka https://indonesiapaperclip.github.io/portofolio/admin/
+1. Buka https://erwiyonoyusuf.site/admin/
 2. Klik **Sign In with GitHub** → Authorize (sekali; sesi tersimpan di browser).
 3. Cadangan: **Sign In with GitHub Using PAT** → buat token di
    https://github.com/settings/tokens (scope `repo`) → tempel.
@@ -93,18 +97,30 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
   "Always use this from now on" (sudah permanen per 11 Des 2026).
 - **Pages 404 setelah push** → tunggu 1–2 menit; cek Settings → Pages di repo.
 
-## Cara pasang domain nanti (oleh Jarwo, setelah Yang Mulia membeli)
+## Cara pasang domain (sudah selesai 11 Des 2026 — referensi bila perlu pasang ulang)
 
-1. Di registrar (Cloudflare / Domainesia): buat **CNAME**:
-   `@` (root) → `indonesiapaperclip.github.io`
-   (atau `www` → `indonesiapaperclip.github.io` bila pakai www).
-2. Di GitHub repo → Settings → Pages → Custom domain: isi `<domain>.site` → Save;
-   centang Enforce HTTPS setelah DNS terverifikasi.
-3. Update Worker: tambah domain ke `ALLOWED_DOMAINS` di `wrangler.toml` clone
-   (`"indonesiapaperclip.github.io,<domain>.site"`) → `npx wrangler deploy`.
+Domain: **erwiyonoyusuf.site** di MyDomaiNesia (DNS Manager, ns1/ns2.domainesia.net).
+
+1. Record DNS di registrar (MyDomaiNesia → DNS Manager), semua TTL 14400:
+   - **A** `@` → `185.199.108.153`
+   - **A** `@` → `185.199.109.153`
+   - **A** `@` → `185.199.110.153`
+   - **A** `@` → `185.199.111.153`
+   - **CNAME** `www` → `indonesiapaperclip.github.io`
+   (jangan pakai CNAME di `@`/root — GitHub Pages tidak mendukung CNAME apex).
+2. Di GitHub repo → Settings → Pages → Custom domain: isi `erwiyonoyusuf.site` → Save;
+   tunggu "DNS check successful", lalu centang **Enforce HTTPS**
+   (sertifikat Let's Encrypt terbit otomatis; repo punya file `CNAME` berisi
+   domain itu).
+3. Update Worker: `ALLOWED_DOMAINS` di `wrangler.toml` clone
+   (`"indonesiapaperclip.github.io,erwiyonoyusuf.site,www.erwiyonoyusuf.site"`)
+   → `npx wrangler deploy` (Node portabel v22.19.0, lihat bagian Worker).
 4. Update `admin/config.yml`: `site_url`, `display_url`, `logo_url` →
-   `https://<domain>.site/...` → commit + push.
-5. Verifikasi: `https://<domain>.site/`, `/data/projects.json`, `/admin/` semua 200.
+   `https://erwiyonoyusuf.site/...` → commit + push.
+5. Verifikasi: `https://erwiyonoyusuf.site/`, `/data/projects.json`, `/admin/`
+   semua 200; GET `https://sveltia-cms-auth.indonesiapaperclip.workers.dev/auth?provider=github&site_id=erwiyonoyusuf.site`
+   harus 302 ke github.com (uji dengan GET, bukan HEAD — Worker hanya
+   menangani GET/POST dan HEAD membalas 404).
 - Cek ketersediaan awal (11 Des 2026, RDAP): erwiyono-yusuf.site /
   indonesiapaperclip.site / paperclipindonesia.site → 404 (belum terdaftar);
   erwiyono.site → tidak ada jawaban (belum terkonfirmasi).
@@ -120,10 +136,12 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
 - Baca file ini dulu. Minta Jarwo merangkum percakapan terakhir menjadi catatan
   singkat di sini, lalu **hapus percakapan lama** (mulai sesi baru) agar hemat
   token. Jangan ulangi riset yang sudah tercatat di file ini.
-- Status terakhir: situs + Pages + Worker + GitHub App + login OAuth SELESAI
-  (fix script admin terbukti tampil). Sisa: (1) bila popup Authorize sempat
-  kedaluwarsa, klik ulang "Sign In with GitHub" di /admin/; (2) domain `.site`
-  menunggu dibeli Yang Mulia, lalu pasang mengikuti langkah di atas.
+- Status terakhir (11 Des 2026): situs + Pages + Worker + GitHub App + login
+  OAuth + domain custom `erwiyonoyusuf.site` (DNS A ×4 + CNAME www, HTTPS,
+  Enforce HTTPS tercentang) SEMUA SELESAI dan terverifikasi live. Commit kunci
+  domain: `67d8a76`. Sisa opsional: (1) bila popup Authorize sempat kedaluwarsa,
+  klik ulang "Sign In with GitHub" di `https://erwiyonoyusuf.site/admin/`;
+  (2) perpanjang domain sebelum 11 Des 2027 di MyDomaiNesia.
 
 ## Update domain (11 Desember 2026, oleh Jarwo)
 
@@ -132,5 +150,8 @@ Baca file ini dulu sebelum lanjut kerja apa pun — jangan riset ulang dari nol.
   Akun MyDomaiNesia: indonesiapaperclip@gmail.com.
 - Password yang disebut pengguna untuk MyDomaiNesia TIDAK dicatat di sini
   (jangan simpan password di repo/chat; catat di password manager pribadi).
-- Pemasangan sedang berjalan: DNS di MyDomaiNesia → custom domain GitHub Pages
-  → ALLOWED_DOMAINS worker → site_url/display_url/logo_url di config.yml.
+- Pemasangan SELESAI 11 Des 2026: DNS A ×4 di apex + CNAME `www` →
+  `indonesiapaperclip.github.io` (TTL 14400); Settings → Pages: DNS check
+  sukses, Enforce HTTPS tercentang; `admin/config.yml` memakai
+  `erwiyonoyusuf.site` (commit `67d8a76`); Worker `ALLOWED_DOMAINS` memuat
+  apex + www + github.io dan terverifikasi 302 ke github.com.
