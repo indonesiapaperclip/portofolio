@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-09T09:07:40.605Z",
   "projects": [
     {
+      "id": "compro UT",
+      "slug": "",
+      "title": "Company profile United Tractors",
+      "category": "Product",
+      "client": "United Tractors",
+      "year": "2020",
+      "description": "Pengerjaan company profile united tractors 2020 yang mengangkat bencana gempa di Lombok",
+      "cover": "/image/IMG_5798.jpeg",
+      "sourceType": "youtube",
+      "sourceUrl": "https://youtu.be/uBtUK3HmVyU?si=Z_05rmJZbYidTP_o",
+      "featured": true,
+      "order": 1,
+      "status": "tampil"
+    },
+    {
       "id": "p_bomag",
       "slug": "bomag-product-video",
       "title": "BOMAG - PRODUCT VIDEO",
@@ -14,7 +29,7 @@
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=w9jjrss_lcs",
       "featured": true,
-      "order": 1,
+      "order": null,
       "status": "tampil",
       "legacyPage": "project_detail.html"
     },
@@ -30,7 +45,7 @@
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=oaE2IpIECGE",
       "featured": true,
-      "order": 2,
+      "order": null,
       "status": "tampil",
       "legacyPage": "project_detail_2.html"
     },
