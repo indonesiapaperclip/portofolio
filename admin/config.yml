@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: erwiyono/portofolio
+  repo: indonesiapaperclip/portofolio
   branch: main
   # base_url: URL worker OAuth https://sveltia-cms-auth.<subdomain>.workers.dev
   # diisi setelah deploy sveltia-cms-auth di Cloudflare (lihat README.md § Deploy)
@@ -8,11 +8,11 @@ backend:
 media_folder: "image"
 public_folder: "/image"
 
-site_url: https://erwiyono.github.io/portofolio/
-display_url: https://erwiyono.github.io/portofolio/
+site_url: https://indonesiapaperclip.github.io/portofolio/
+display_url: https://indonesiapaperclip.github.io/portofolio/
 
 local_backend: true
-logo_url: https://erwiyono.github.io/portofolio/image/logo.png
+logo_url: https://indonesiapaperclip.github.io/portofolio/image/logo.png
 
 collections:
   - name: projects
