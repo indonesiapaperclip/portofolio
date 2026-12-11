@@ -44,7 +44,7 @@
       "cover": "image/thumbkristina.jpg",
       "sourceType": "youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=oaE2IpIECGE",
-      "featured": true,
+      "featured": false,
       "order": null,
       "status": "tampil",
       "legacyPage": "project_detail_2.html"
@@ -124,7 +124,7 @@
       "cover": "https://cdn.medcom.id/dynamic/content/2026/09/27/1844821/zcMKfILhmY.jpg?w=700",
       "sourceType": "instagram",
       "sourceUrl": "https://www.instagram.com/share/ImmBdbI1K",
-      "featured": false,
+      "featured": true,
       "order": 7,
       "status": "tampil"
     },
