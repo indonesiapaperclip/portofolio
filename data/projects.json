@@ -157,6 +157,21 @@
       "featured": false,
       "order": null,
       "status": "tampil"
+    },
+    {
+      "id": "Company profile G4S",
+      "slug": "Compro-G4S",
+      "title": "Company profile G4S",
+      "category": "Company Profile",
+      "client": "G4S",
+      "year": "2024",
+      "description": "G4S ingin menggambarkan kekuatan dan keamanan dengan analogi pintu",
+      "cover": "/image/IMG_5803.png",
+      "sourceType": "youtube",
+      "sourceUrl": "https://www.youtube.com/watch?app=desktop&v=1t_40D7iWX0",
+      "featured": false,
+      "order": null,
+      "status": "tampil"
     }
   ]
 }
